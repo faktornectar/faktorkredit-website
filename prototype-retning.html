@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Faktor – prototype</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+  :root { --ink: #12261C; --green: #1A3828; --mint: #C9EED6; --mint-2: #E6F7EC; --sand: #F6F2E9; --ochre: #F6E3A6; --brick: #E0693A; --white: #FFFFFF; --muted: #5E6E65; --line: #DDE3DD; --r: 28px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Schibsted Grotesk", system-ui, sans-serif; background: var(--white); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: clip; font-size: 17px; line-height: 1.5; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  a { color: inherit; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+  nav { position: sticky; top: 0; z-index: 20; background: var(--white); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  nav img { height: 24px; width: auto; display: block; filter: brightness(0) saturate(100%) invert(17%) sepia(18%) saturate(1100%) hue-rotate(103deg) brightness(92%); }
+  .links { display: flex; gap: 34px; font-weight: 500; font-size: 16px; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 12px; font: inherit; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; border: 2px solid var(--ink); background: var(--ink); color: var(--white); cursor: pointer; transition: transform 0.15s ease, background-color 0.15s ease; white-space: nowrap; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn--light { background: var(--white); color: var(--ink); }
+  .btn--mint { background: var(--mint); border-color: var(--mint); color: var(--ink); }
+  .btn--s { height: 44px; padding: 0 18px; font-size: 15px; }
+  :focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
+
+  .hero { text-align: center; padding: 72px 0 56px; }
+  .hero h1 { font-size: clamp(2.25rem, 7.2vw, 6.4rem); }
+  .hero .sub { margin: 26px auto 0; max-width: 34em; font-size: 20px; color: var(--muted); }
+  .tag { display: inline-block; margin-top: 26px; padding: 8px 18px; border-radius: 999px; background: var(--mint-2); font-weight: 600; font-size: 16px; }
+  .ask { display: flex; gap: 10px; align-items: center; width: min(560px, 100%); margin: 16px auto 0; padding: 10px; border-radius: 18px; background: var(--mint); }
+  .ask input { flex: 1; min-width: 0; height: 56px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--white); font: inherit; font-size: 18px; color: var(--ink); }
+  .ask input::placeholder { color: var(--muted); }
+  .ask .btn { height: 56px; }
+  .proof { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 15px; font-weight: 500; }
+  .proof svg { flex-shrink: 0; }
+  .proof span { color: var(--muted); font-weight: 400; }
+  .lede { position: relative; height: clamp(340px, 50vw, 680px); border-radius: var(--r); overflow: hidden; background: var(--sand); }
+  .lede img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; display: block; }
+  .lede figcaption { position: absolute; left: 28px; bottom: 28px; max-width: 13em; color: var(--white); font-weight: 800; font-size: clamp(1.6rem, 3.2vw, 2.8rem); letter-spacing: -0.035em; line-height: 1; text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
+
+  .bento-sec { background: var(--sand); margin-top: 96px; padding: 96px 0; }
+  .sec-h { text-align: center; font-size: clamp(2.2rem, 4.6vw, 4rem); margin-bottom: 48px; }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 268px; gap: 16px; }
+  .tile { border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: var(--white); overflow: hidden; position: relative; }
+  .tile .big { font-weight: 800; font-size: clamp(3rem, 5.4vw, 5rem); letter-spacing: -0.045em; line-height: 0.95; }
+  .tile p { font-size: 16px; line-height: 1.45; max-width: 26em; }
+  .t-photo { grid-column: span 5; grid-row: span 2; padding: 0; color: var(--white); }
+  .t-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .t-photo::after { content: ""; position: absolute; inset: 40% 0 0 0; background: linear-gradient(180deg, transparent, rgba(10,25,18,0.78)); }
+  .t-photo div { position: relative; z-index: 1; margin-top: auto; padding: 28px; }
+  .t-photo h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+  .t-photo p { margin-top: 10px; opacity: 0.92; }
+  .t-mint { grid-column: span 4; background: var(--mint); }
+  .t-ink { grid-column: span 3; background: var(--ink); color: var(--white); }
+  .t-quote { grid-column: span 4; }
+  .t-quote h3 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
+  .t-ochre { grid-column: span 3; background: var(--ochre); }
+
+  .path-sec { padding: 120px 0; }
+  .path-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  .path-grid h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+  .path-grid .sub { margin-top: 20px; font-size: 19px; color: var(--muted); max-width: 26em; }
+  .steps { list-style: none; margin-top: 36px; display: grid; gap: 4px; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); opacity: 0.35; transition: opacity 0.3s ease; }
+  .steps li.on { opacity: 1; }
+  .steps b { width: 40px; height: 40px; border-radius: 50%; background: var(--mint); display: grid; place-items: center; font-weight: 800; }
+  .steps strong { display: block; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+  .steps span { color: var(--muted); font-size: 16px; }
+  .path-card { background: var(--mint-2); border-radius: var(--r); padding: 28px; }
+  .path-card svg { display: block; width: 100%; height: auto; }
+  .path-card text { font-family: "Schibsted Grotesk", sans-serif; font-weight: 700; font-size: 22px; fill: var(--green); letter-spacing: -0.02em; }
+  #route { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  #routeBg { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; opacity: 0.12; }
+  #glow { fill: none; stroke: var(--brick); stroke-width: 16; stroke-linecap: round; opacity: 0.55; }
+
+  .cta { background: var(--ink); color: var(--white); border-radius: var(--r); padding: 72px 48px; text-align: center; margin-bottom: 32px; }
+  .cta h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
+  .cta p { margin: 18px auto 28px; max-width: 30em; opacity: 0.8; font-size: 19px; }
+  .cta .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta small { display: block; margin-top: 26px; opacity: 0.6; font-size: 14px; }
+  .note { text-align: center; color: var(--muted); font-size: 15px; padding: 16px 0 56px; }
+
+  @media (max-width: 900px) {
+    .links { display: none; } .wrap { padding: 0 18px; }
+    .hero { padding: 40px 0 36px; } .hero .sub { font-size: 18px; }
+    .ask { flex-direction: column; } .ask input, .ask .btn { width: 100%; flex: none; } .proof { flex-wrap: wrap; justify-content: center; } .lede figcaption { left: 18px; right: 18px; bottom: 18px; }
+    .bento { grid-auto-rows: auto; } .tile { grid-column: 1 / -1 !important; min-height: 220px; gap: 24px; } .t-photo { min-height: 380px; }
+    .bento-sec { margin-top: 56px; padding: 56px 0; } .path-sec { padding: 64px 0; }
+    .path-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .cta { padding: 48px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .steps li { transition: none; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="/"><img src="brand_assets/faktor-logo.png" alt="Faktor" width="451" height="68"></a>
+  <div class="links"><a href="#laan">Lån</a><a href="#forloeb">Sådan forløber det</a><a href="artikler.html">Artikler</a></div>
+  <a class="btn btn--s" href="https://ansog.faktorkredit.dk/estimator">Start ansøgning</a>
+</div></nav>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Sagde banken nej?<br>Vi ser på boligen.</h1>
+  <p class="sub">Lån med din bolig som sikkerhed. Til boligejere, selvstændige og virksomheder.</p>
+  <div class="tag">Gratis og uforpligtende. Vi ringer dig op samme hverdag.</div>
+  <form class="ask" onsubmit="event.preventDefault();this.querySelector('button').textContent='Prototype: intet er sendt';">
+    <input type="tel" name="telefon" inputmode="tel" autocomplete="tel" placeholder="Dit telefonnummer" aria-label="Dit telefonnummer" required>
+    <button class="btn" type="submit">Ring mig op</button>
+  </form>
+  <div class="proof">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A3828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    Faktor har tilladelse fra Finanstilsynet <span>FTID 34317</span>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <figure class="lede">
+    <img src="images/aabent-vindue.jpg" width="1414" height="2121" alt="Bare fødder i et åbent vindue over en gade med en rød murstensejendom" fetchpriority="high">
+    <figcaption>Dit hjem er mere værd, end banken regner med.</figcaption>
+  </figure>
+</div>
+
+<section class="bento-sec" id="laan"><div class="wrap">
+  <h2 class="sec-h">Vi er ikke din bank</h2>
+  <div class="bento">
+    <article class="tile t-photo">
+      <img src="images/traehuse.jpg" width="1024" height="768" alt="Rækkehuse med træfacader" loading="lazy">
+      <div><h3>Boligkøb, også når banken siger nej</h3><p>Privat bolig, fritidshus og investeringsejendom i hele Danmark.</p></div>
+    </article>
+    <article class="tile t-mint">
+      <div class="big">80&nbsp;%</div>
+      <p>af boligens værdi kan vi som udgangspunkt låne ud. Vi vurderer hele din økonomi, ikke kun lønsedler og standard-kreditscore.</p>
+    </article>
+    <article class="tile t-ink">
+      <div class="big">24 timer</div>
+      <p>Indikativt svar inden 24 timer. Tilbagekald samme hverdag.</p>
+    </article>
+    <article class="tile t-quote">
+      <h3>Én fast rådgiver fra start til slut</h3>
+      <p>Vi forklarer alle vilkår i klart sprog. Ingen overraskelser, ingen skjulte gebyrer.</p>
+    </article>
+    <article class="tile t-ochre">
+      <div class="big">1–2 uger</div>
+      <p>fra godkendelse til udbetaling, typisk.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="path-sec" id="forloeb"><div class="wrap path-grid">
+  <div>
+    <h2>Fra nej til udbetaling</h2>
+    <p class="sub">Fra første kontakt til udbetaling holder vi dig informeret hele vejen.</p>
+    <ol class="steps" id="steps">
+      <li><b>1</b><div><strong>Vi ringer dig op</strong><span>Samme hverdag, med et indikativt svar inden 24 timer.</span></div></li>
+      <li><b>2</b><div><strong>Konkret tilbud</strong><span>Inden 3–7 hverdage, med alle vilkår i klart sprog.</span></div></li>
+      <li><b>3</b><div><strong>Underskrift og udbetaling</strong><span>Tinglysning og udbetaling, typisk 1–2 uger efter godkendelse.</span></div></li>
+    </ol>
+  </div>
+  <div class="path-card" aria-hidden="true">
+    <svg viewBox="0 0 640 580" id="routeSvg">
+      <path id="routeBg" d=""/>
+      <path id="glow" d=""/>
+      <path id="route" d="M60 470 L210 320 A36 36 0 0 1 261 371 L176 456 A36 36 0 0 0 227 507 L400 334 A36 36 0 0 1 451 385 L366 470 A36 36 0 0 0 417 521 L560 378 A36 36 0 0 0 509 327 L470 288 A36 36 0 0 1 470 237 L560 147 L560 100 M560 100 L528 132 M560 100 L592 132"/>
+      <text x="24" y="545">Afslag i banken</text>
+      <text x="420" y="64">Udbetaling</text>
+    </svg>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <section class="cta">
+    <h2>Klar til at høre dine muligheder?</h2>
+    <p>Uforpligtende samtale. Gratis rådgivning. Vi ringer dig op samme hverdag.</p>
+    <div class="row"><a class="btn btn--mint" href="https://ansog.faktorkredit.dk/estimator">Start ansøgning</a><a class="btn btn--light" href="tel:+4542901525">Ring 42 90 15 25</a></div>
+    <small>Lån altid med omtanke. Boliglån indebærer risiko for tab af bolig ved manglende betaling.</small>
+  </section>
+  <p class="note">Prototype af retningen. Resten af forsiden (lånetyper, kreditoplysninger, FAQ og sidefod) er ikke bygget ind endnu.</p>
+</div>
+</main>
+
+<script>
+(function(){
+  var route=document.getElementById('route'), bg=document.getElementById('routeBg'), glow=document.getElementById('glow'), svg=document.getElementById('routeSvg'), steps=[].slice.call(document.querySelectorAll('#steps li'));
+  var d=route.getAttribute('d'); bg.setAttribute('d',d);
+  var L=route.getTotalLength(); route.style.strokeDasharray=L; glow.setAttribute('d',d);
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(p){ p=Math.max(0,Math.min(1,p)); route.style.strokeDashoffset=L*(1-p);
+    var g=70; glow.style.strokeDasharray=g+' '+(L+g); glow.style.strokeDashoffset=-(Math.max(0,L*p-g)); glow.style.opacity=p>0.02&&p<0.985?0.55:0;
+    steps.forEach(function(s,i){ s.classList.toggle('on',p>=[0.08,0.4,0.78][i]); }); }
+  function onScroll(){ var r=svg.getBoundingClientRect(), vh=innerHeight; set((vh*0.92-r.top)/(r.height+vh*0.35)); }
+  window.__route=set;
+  if(reduced){ set(1); glow.style.opacity=0; } else { addEventListener('scroll',function(){ requestAnimationFrame(onScroll); },{passive:true}); onScroll(); }
+})();
+</script>
+</body>
+</html>
