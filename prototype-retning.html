@@ -148,6 +148,36 @@
   @keyframes draabe { 0% { transform: translateY(-20px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(46px); opacity: 0; } }
   @media (max-width: 900px) { .ism-wide { grid-template-columns: minmax(0, 1fr); padding: 20px 28px 32px; gap: 8px; } }
   @media (prefers-reduced-motion: reduce) { .flamme, .hjerte, .draabe { animation: none !important; } .moent { transition: none; } }
+
+  /* Faktors egne farver og linoleumsudtryk */
+  :root { --ink: #1A3828; --green: #1A3828; --mint: #72C197; --mint-2: #E5F2EA; --sand: #F6F8F6; --ochre: #E5F2EA; --brick: #2A5C45; --muted: #4A5E55; --line: #DCE8E2; }
+  .th-dark { --bgc: #1A3828; --ln: #E5F2EA; --hi: #72C197; --hi2: #FFFFFF; --tx: #FFFFFF; }
+  .th-mid { --bgc: #2A5C45; --ln: #F0F8F2; --hi: #72C197; --hi2: #FFFFFF; --tx: #FFFFFF; }
+  .th-mint { --bgc: #72C197; --ln: #1A3828; --hi: #FFFFFF; --hi2: #E5F2EA; --tx: #1A3828; }
+  .th-light { --bgc: #E5F2EA; --ln: #1A3828; --hi: #72C197; --hi2: #4E9476; --tx: #1A3828; }
+  .th-white { --bgc: #FFFFFF; --ln: #1A3828; --hi: #72C197; --hi2: #4E9476; --tx: #1A3828; }
+  .ism, .lede.ism { background: var(--bgc); color: var(--tx); }
+  .ism svg { color: var(--ln); }
+  .ism .ink { fill: currentColor; } .ism .cut { fill: var(--bgc); } .ism .acc { fill: var(--hi); } .ism .acc2 { fill: var(--hi2); }
+  .ism p { opacity: 0.88; }
+  .ask { background: var(--mint-2); } .ask input { border: 1.5px solid var(--line); }
+  #glow { stroke: var(--mint); opacity: 0.8; }
+  .stamp { opacity: 0; transform-origin: 50% 80%; }
+  .ism.on .stamp { animation: stamp 0.5s cubic-bezier(.3,1.3,.5,1) forwards; }
+  .ism.done .stamp { animation: none; opacity: 1; }
+  @keyframes stamp { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+  .ism.on .draw { animation-delay: 0.3s; }
+  .ism-4 svg > :not(:first-child) { transform-origin: 70px 76px; }
+  .ism-6.done:hover svg > path.draw:first-of-type, .ism-6.done:focus-visible svg > path.draw:first-of-type { animation: none; }
+  .roer { transform-origin: 46px 60px; }
+  .ism-6.done:hover .roer, .ism-6.done:focus-visible .roer { animation: ring 0.45s ease-in-out 4; }
+  .flamme { transform-origin: 120px 82px; }
+  .hjerte { transform-origin: 120px 24px; }
+  .ism-2.done:hover .moent { transform: translate(34px, 20px); opacity: 0; }
+  .ism-5:hover .draabe { animation: draabe2 0.9s linear infinite; }
+  @keyframes draabe2 { 0% { transform: translateY(-10px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
+  .ism-wide svg { max-height: 300px; }
+  @media (prefers-reduced-motion: reduce) { .stamp { opacity: 1; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -173,12 +203,13 @@
 </div></section>
 
 <div class="wrap">
-  <figure class="lede ism on">
-    <svg viewBox="16 96 372 236" fill="none" stroke="#1A3828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="196" width="76" height="104" rx="38" fill="#F1D2C1" stroke="none"/>
-<circle cx="296" cy="236" r="70" fill="#D7E4D5" stroke="none"/>
-<path class="draw" pathLength="1" d="M48 262 L72 244 L96 262 M52 262 H92 M58 268 V292 M72 268 V292 M86 268 V292 M50 296 H94"/>
-<path class="draw" pathLength="1" d="M96 296 C140 296 150 250 128 214 C104 174 120 110 176 108 C232 106 250 164 214 186 C182 206 150 170 176 146 C204 120 246 150 236 206 C228 252 168 268 176 300 C182 322 222 316 250 300 L250 232 L296 188 L342 232 L342 300 L308 300 L308 262 L284 262 L284 292"/>
-<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(284 297) rotate(90)"/></svg>
+  <figure class="lede ism on th-light">
+    <svg viewBox="0 0 480 176" aria-hidden="true"><circle class="acc" cx="212" cy="30" r="15"/>
+<path class="ink" d="M14 150q113-5 226-2t226-3v10q-113 4-226 2t-226 3z"/>
+<path class="ink stamp" d="M30 152V94l-10 4 54-45 54 44-10-3v58z"/><path class="cut" d="M46 104q6-2 11 0v40q-6 2-11 0zM68 104q6-2 11 0v40q-6 2-11 0zM90 104q6-2 11 0v40q-6 2-11 0z"/>
+<g transform="translate(262 14) scale(1.12)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="acc" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g>
+<path class="ink" d="M236 152v-26q3-2 6 0v26z"/><circle class="ink" cx="239" cy="116" r="13"/>
+<path class="draw vej" pathLength="1" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M134 132c40 2 44-50 22-76s20-56 52-40 20 62-6 60-24-40 8-44 54 30 58 62 30 38 62 34"/></svg>
     <figcaption class="hint">Før musen hen over tegningen, og følg vejen fra banken og hjem.</figcaption>
   </figure>
 </div>
@@ -186,40 +217,28 @@
 <section class="bento-sec" id="laan"><div class="wrap">
   <h2 class="sec-h">Vi er ikke din bank</h2>
   <div class="isms">
-      <article class="ism ism-1" tabindex="0" style="background:#F4EFE3"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="196" width="76" height="104" rx="38" fill="#F1D2C1" stroke="none"/>
-<circle cx="296" cy="236" r="70" fill="#D7E4D5" stroke="none"/>
-<path class="draw" pathLength="1" d="M48 262 L72 244 L96 262 M52 262 H92 M58 268 V292 M72 268 V292 M86 268 V292 M50 296 H94"/>
-<path class="draw" pathLength="1" d="M96 296 C140 296 150 250 128 214 C104 174 120 110 176 108 C232 106 250 164 214 186 C182 206 150 170 176 146 C204 120 246 150 236 206 C228 252 168 268 176 300 C182 322 222 316 250 300 L250 232 L296 188 L342 232 L342 300 L308 300 L308 262 L284 262 L284 292"/>
-<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(284 297) rotate(90)"/></svg><h3>Banken sagde nej. Vi spurgte til boligen.</h3><p>Vi ser på din bolig og din samlede situation, også når banken har sagt nej.</p></article>
-      <article class="ism ism-2" tabindex="0" style="background:#D7E4D5"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="cHus"><path d="M132 300 V196 H268 V300 Z"/></clipPath></defs><path d="M132 300 V196 H268 V300 Z" fill="#F4EFE3" stroke="none"/>
-<g clip-path="url(#cHus)"><path class="level" d="M132 300 V236 C160 226 178 248 200 238 C224 228 244 246 268 236 V430 Z" fill="#F3E1AC" stroke="none"/></g>
-<path class="draw" pathLength="1" d="M96 300 H132 V196 L112 196 L200 112 L236 146 V120 H258 V167 L288 196 L268 196 V300 H222 V252 H180 V300 H150"/>
-<path class="draw" pathLength="1" d="M200 238 C200 200 170 190 176 160 C182 132 222 136 218 166 C214 190 190 180 196 160 C204 128 250 110 300 76"/>
-<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(304 73) rotate(-33)"/><path d="M139 157 L157 140" stroke-width="6"/><circle class="moent" cx="128" cy="104" r="13" fill="#E3B552"/></svg><h3>Dit hus er en sparegris. Vi ved, hvor proppen sidder.</h3><p>Friværdi er forskellen mellem boligens værdi og din restgæld. Den kan frigøres.</p></article>
-      <article class="ism ism-3" tabindex="0" style="background:#F3E1AC"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="104" cy="262" r="56" fill="#F4EFE3" stroke="none"/>
-<rect x="232" y="176" width="124" height="134" rx="14" fill="#F1D2C1" stroke="none"/>
-<path class="draw" pathLength="1" d="M40 300 H74 V250 L104 222 L134 250 V300 H112 V272 H96 V300"/>
-<path class="draw" pathLength="1" d="M104 222 C104 120 150 70 206 70 C262 70 294 118 294 160"/><circle class="rejse" r="7" fill="#D9764A" stroke="none"/>
-<path class="draw" pathLength="1" d="M294 160 L248 204 V300 H282 V258 H306 V300 H340 V204 L294 160"/>
-<path class="draw" pathLength="1" d="M340 300 H368"/>
-<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(372 300) rotate(0)"/>
-<path class="draw" pathLength="1" d="M262 226 H280 M308 226 H326"/><path class="hjerte" d="M206 24 C196 10 180 18 188 30 L206 48 L224 30 C232 18 216 10 206 24Z" fill="#D9764A" stroke="none"/></svg><h3>Forelsket i et nyt hus, mens du stadig bor i det gamle?</h3><p>Mellemfinansiering løser gabet mellem to boliger.</p></article>
-      <article class="ism ism-4" tabindex="0" style="background:#F1D2C1"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="126" cy="176" r="74" fill="#F4EFE3" stroke="none"/>
-<path class="draw" pathLength="1" d="M92 226 V160 L126 128 L160 160 V190 H284 V214 H264 V200 H244 V222 H224 V200 H160 V226 Z"/>
-<circle cx="126" cy="182" r="12" fill="#D9764A" stroke="none"/>
-<path class="draw" pathLength="1" d="M284 190 C330 190 340 240 304 252 C272 262 262 228 286 224 C318 220 336 262 318 300"/>
-<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(316 305) rotate(112)"/></svg><h3>Banken tabte nøglen. Vi samlede den op.</h3><p>Boligkøb, fritidshus og investeringsejendom i hele Danmark, også når banken siger nej.</p></article>
-      <article class="ism ism-5" tabindex="0" style="background:#F4EFE3"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="226" y="108" width="96" height="196" rx="16" fill="#D7E4D5" stroke="none"/>
-<path class="draw" pathLength="1" d="M60 300 H92 V204 L72 204 L152 130 L232 204 L212 204 V300 H170 V254 H134 V300 H108"/>
-<path class="draw" pathLength="1" d="M118 216 H146 V238 H118 Z"/>
-<path class="draw" pathLength="1" d="M232 204 C256 204 250 300 250 300 M250 300 V124 M298 300 V124 M250 268 H298 M250 232 H298 M250 196 H298 M250 160 H298"/>
-<path class="draw" pathLength="1" d="M298 124 C298 92 262 84 250 104 C240 122 262 134 274 120 C290 100 262 62 220 70 C196 76 172 100 152 130"/><g fill="#1A3828" stroke="none"><circle class="draabe" cx="192" cy="176" r="3.5"/><circle class="draabe d2" cx="198" cy="206" r="3.5"/><circle class="draabe d3" cx="190" cy="236" r="3.5"/></g><path d="M178 300 L181 278 H205 L208 300"/></svg><h3>Regner det ind, mens banken regner på det?</h3><p>Frigør friværdien til de forbedringer, boligen har ventet på.</p></article>
-      <article class="ism ism-6" tabindex="0" style="background:#D7E4D5"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="292" cy="238" r="66" fill="#F4EFE3" stroke="none"/>
-<rect x="52" y="92" width="72" height="112" rx="36" fill="#F1D2C1" stroke="none"/>
-<path class="draw" pathLength="1" d="M70 112 C60 112 60 132 72 150 C84 170 98 184 112 184 C118 184 120 172 112 168 L104 164 C98 162 96 170 92 166 C86 160 80 152 78 144 C76 138 84 138 82 132 L80 120 C78 112 74 112 70 112"/>
-<path class="draw" pathLength="1" d="M112 184 C128 214 96 222 104 242 C112 262 142 244 138 228 C134 212 114 226 126 250 C138 274 176 262 172 244 C168 228 150 240 162 264 C174 288 214 300 246 300 L246 232 L292 190 L338 232 V300 H306 V262 H280 V292"/>
-<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(280 297) rotate(90)"/></svg><h3>Vi ringer samme hverdag. Ja, rigtigt.</h3><p>Tilbagekald samme hverdag og et indikativt svar inden 24 timer.</p></article>
-      <article class="ism ism-7 ism-wide" tabindex="0" style="background:#F4EFE3"><svg viewBox="60 30 280 290" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="flamme"><path d="M200 60 C230 100 262 110 258 160 C256 190 236 204 200 204 C164 204 144 188 142 160 C140 128 168 124 170 96 C182 108 186 118 190 124 C198 104 204 84 200 60Z" fill="#D9764A" stroke="none"/><path d="M200 120 C216 140 230 150 228 172 C226 190 214 198 200 198 C186 198 174 190 172 174 C170 158 184 154 188 140 C194 148 196 152 198 156 C202 144 204 132 200 120Z" fill="#E3B552" stroke="none"/></g><path d="M92 300 H128 V214 L108 214 L200 132 L292 214 L272 214 V300 H222 V252 H180 V300 H150" fill="#F4EFE3" stroke="none"/><path class="draw" pathLength="1" d="M92 300 H128 V214 L108 214 L200 132 L292 214 L272 214 V300 H222 V252 H180 V300 H150"/><path class="draw" pathLength="1" d="M252 92 C270 78 250 62 264 46 C274 36 290 42 286 56"/><path class="draw" pathLength="1" d="M142 232 H166 V254 H142 Z M236 232 H258 V254 H236 Z"/></svg><div><h3>Brænder det på?</h3><p>Er du på vej mod tvangsauktion, så giv os et kald. Vi ser, om vi kan hjælpe dig.</p><a class="btn" href="tel:+4542901525">Ring 42 90 15 25</a></div></article>
+      <article class="ism ism-1 th-dark" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><circle class="acc" cx="206" cy="30" r="12"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<path class="ink stamp" d="M14 121V80l-7 3 37-31 37 30-7-2v41z"/><path class="cut" d="M25 86q4-1 7 0v29q-4 1-7 0zM41 86q4-1 7 0v29q-4 1-7 0zM57 86q4-1 7 0v29q-4 1-7 0z"/>
+<g transform="translate(128 48) scale(0.6)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g>
+<path class="draw vej" pathLength="1" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M84 106c26 2 34-30 20-48s8-46 34-38 24 42 4 48-30-20-8-28 42 14 40 42-10 26-16 24"/></svg><h3>Banken sagde nej. Vi spurgte til boligen.</h3><p>Vi ser på din bolig og din samlede situation, også når banken har sagt nej.</p></article>
+      <article class="ism ism-2 th-mint" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><circle class="acc moent" cx="64" cy="30" r="11"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<g transform="translate(6 0)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/>
+<defs><clipPath id="cRude"><path d="M84 70q36-4 72 0v46q-36 3-72 0z"/></clipPath></defs>
+<path class="cut" d="M84 70q36-4 72 0v46q-36 3-72 0z"/><g clip-path="url(#cRude)"><path class="acc2 level" d="M80 96q10-5 20 0t20 0 20 0 20 0v70H80z"/></g>
+<path d="M92 52l14-12" fill="none" stroke="var(--bgc)" stroke-width="4.5" stroke-linecap="round"/></g></svg><h3>Dit hus er en sparegris. Vi ved, hvor proppen sidder.</h3><p>Friværdi er forskellen mellem boligens værdi og din restgæld. Den kan frigøres.</p></article>
+      <article class="ism ism-3 th-mid" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="acc hjerte" d="M120 14c-7-10-20-3-13 8l13 14 13-14c7-11-6-18-13-8z"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<g transform="translate(4 60) scale(0.5)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/></g><g transform="translate(112 34) scale(0.72)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="acc" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g>
+<path class="draw bue" pathLength="1" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M64 70C84 30 150 22 190 48"/><circle class="rejse acc2" r="5.5"/></svg><h3>Forelsket i et nyt hus, mens du stadig bor i det gamle?</h3><p>Mellemfinansiering løser gabet mellem to boliger.</p></article>
+      <article class="ism ism-4 th-light" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><circle class="acc" cx="70" cy="74" r="44"/>
+<g class="noegle"><path class="ink stamp" d="M40 104V66l30-26 30 25v15h104q5 6 0 13h-12v14q-7 3-13 0V93h-11v20q-7 3-13 0V93h-55v11z"/><circle class="cut" cx="70" cy="76" r="10"/></g></svg><h3>Banken tabte nøglen. Vi samlede den op.</h3><p>Boligkøb, fritidshus og investeringsejendom i hele Danmark, også når banken siger nej.</p></article>
+      <article class="ism ism-5 th-white" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M46 18l-6 16M78 8l-6 16M176 12l-6 16M208 24l-6 16M22 44l-6 16"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<g transform="translate(0 0) scale(1)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0z"/><path class="cut" d="M142 121l3-17h20l3 17z"/><circle class="cut draabe" cx="155" cy="66" r="3.6"/><circle class="cut draabe d2" cx="155" cy="78" r="3.6"/><circle class="cut draabe d3" cx="155" cy="90" r="3.6"/><path class="acc" d="M146 52l9-10 9 10z"/></g></svg><h3>Regner det ind, mens banken regner på det?</h3><p>Frigør friværdien til de forbedringer, boligen har ventet på.</p></article>
+      <article class="ism ism-6 th-light" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="acc" d="M22 20q26-8 44 6t10 44-34 26-34-30 14-46z"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<path class="ink stamp roer" d="M34 34c-8 2-8 14-3 26 6 14 16 26 28 30 8 2 12-6 6-11l-8-5c-4-2-6 3-10 0-5-4-9-11-11-18-1-5 5-5 4-10l-1-7c-1-4-2-6-5-5z"/>
+<g transform="translate(124 48) scale(0.6)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g>
+<path class="draw" pathLength="1" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M66 92c16 14-10 22 2 32s22-12 8-14-4 26 16 16 20-16 44-8"/></svg><h3>Vi ringer samme hverdag. Ja, rigtigt.</h3><p>Tilbagekald samme hverdag og et indikativt svar inden 24 timer.</p></article>
+      <article class="ism ism-7 ism-wide th-dark" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><g class="flamme"><path class="acc" d="M120 4c14 20 34 26 32 52-1 16-12 26-32 26S90 72 88 56c-2-18 14-20 16-36 6 6 8 12 10 16 4-10 8-20 6-32z"/><path class="acc2" d="M120 38c8 10 16 16 15 28-1 9-7 14-15 14s-14-5-15-13c-1-9 7-11 9-19 3 4 4 6 5 8 2-6 3-12 1-18z"/></g><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<g transform="translate(0 6) scale(0.96)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g></svg><div><h3>Brænder det på?</h3><p>Er du på vej mod tvangsauktion, så giv os et kald. Vi ser, om vi kan hjælpe dig.</p><a class="btn btn--mint" href="tel:+4542901525">Ring 42 90 15 25</a></div></article>
     </div>
 </div></section>
 
@@ -280,28 +299,29 @@
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.ism')), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   cards.forEach(function(c){
-    c.addEventListener('animationend',function(e){ if(e.animationName==='draw'){ clearTimeout(c.__t); c.__t=setTimeout(function(){ c.classList.add('done'); },500); } });
+    if(!c.querySelector('.draw')) setTimeout(function(){ if(c.classList.contains('on')) c.classList.add('done'); },900);
+    c.addEventListener('animationend',function(e){ if(e.animationName==='draw'||(e.animationName==='stamp'&&!c.querySelector('.draw'))){ clearTimeout(c.__t); c.__t=setTimeout(function(){ c.classList.add('done'); },500); } });
     if(reduced) c.classList.add('done');
     c.addEventListener('click',function(){ if(!c.classList.contains('done')||reduced) return; c.classList.remove('on','done'); void c.offsetWidth; c.classList.add('on'); });
   });
   /* følg vejen: en prik på stregen under markøren */
   [document.querySelector('.lede'), document.querySelector('.ism-1')].forEach(function(box){
-    if(!box) return; var svg=box.querySelector('svg'), path=svg.querySelectorAll('path.draw')[1]; if(!path) return;
+    if(!box) return; var svg=box.querySelector('svg'), path=svg.querySelector('.vej'); if(!path) return;
     var L=path.getTotalLength(), dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    dot.setAttribute('r',box.classList.contains('lede')?6:8); dot.setAttribute('fill','#D9764A'); dot.setAttribute('stroke','none'); dot.setAttribute('class','walker'); dot.style.opacity=0; svg.appendChild(dot);
+    dot.setAttribute('r',box.classList.contains('lede')?7:5.5); dot.style.fill='var(--hi2)'; dot.style.stroke='var(--bgc)'; dot.style.strokeWidth='2'; dot.setAttribute('class','walker'); dot.style.opacity=0; svg.appendChild(dot);
     function go(t){ var q=path.getPointAtLength(Math.max(0,Math.min(1,t))*L); dot.setAttribute('cx',q.x); dot.setAttribute('cy',q.y); dot.style.opacity=1; }
-    box.addEventListener('pointermove',function(e){ var r=svg.getBoundingClientRect(); go((e.clientX-r.left-r.width*0.18)/(r.width*0.6)); });
+    box.addEventListener('pointermove',function(e){ var r=svg.getBoundingClientRect(); go((e.clientX-r.left-r.width*0.3)/(r.width*0.42)); });
     box.addEventListener('pointerleave',function(){ dot.style.opacity=0; });
   });
   /* mellemfinansiering: en prik rejser over buen */
   var mf=document.querySelector('.ism-3'), rj=mf&&mf.querySelector('.rejse');
-  if(rj){ var arc=rj.previousElementSibling, AL=arc.getTotalLength(), raf;
+  if(rj){ var arc=mf.querySelector('.bue'), AL=arc.getTotalLength(), raf;
     var run=function(){ if(!mf.classList.contains('done')) return; cancelAnimationFrame(raf); var t0=performance.now();
       (function step(t){ var k=Math.min(1,(t-t0)/1500), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, q=arc.getPointAtLength(e*AL); rj.setAttribute('cx',q.x); rj.setAttribute('cy',q.y); rj.style.opacity=1; if(k<1) raf=requestAnimationFrame(step); })(t0); };
     mf.addEventListener('pointerenter',run); mf.addEventListener('focus',run); mf.addEventListener('pointerleave',function(){ cancelAnimationFrame(raf); rj.style.opacity=0; }); }
   /* friværdi: niveauet følger markøren */
   var fv=document.querySelector('.ism-2'), lvl=fv&&fv.querySelector('.level');
-  if(lvl){ fv.addEventListener('pointermove',function(e){ var r=fv.querySelector('svg').getBoundingClientRect(); var t=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)); lvl.style.transform='translateY('+(-34+t*86)+'px)'; });
+  if(lvl){ fv.addEventListener('pointermove',function(e){ var r=fv.querySelector('svg').getBoundingClientRect(); var t=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)); lvl.style.transform='translateY('+(-16+t*30)+'px)'; });
     fv.addEventListener('pointerleave',function(){ lvl.style.transform=''; }); }
 })();
 </script>
