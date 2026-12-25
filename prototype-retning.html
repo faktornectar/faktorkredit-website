@@ -31,7 +31,7 @@
   :focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
 
   .hero { text-align: center; padding: 72px 0 56px; }
-  .hero h1 { font-size: clamp(2.25rem, 7.2vw, 6.4rem); }
+  .hero h1 { font-size: clamp(2.1rem, 5.6vw, 5rem); max-width: 15em; margin: 0 auto; }
   .hero .sub { margin: 26px auto 0; max-width: 34em; font-size: 20px; color: var(--muted); }
   .tag { display: inline-block; margin-top: 26px; padding: 8px 18px; border-radius: 999px; background: var(--mint-2); font-weight: 600; font-size: 16px; }
   .ask { display: flex; gap: 10px; align-items: center; width: min(560px, 100%); margin: 16px auto 0; padding: 10px; border-radius: 18px; background: var(--mint); }
@@ -96,6 +96,24 @@
     .path-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .cta { padding: 48px 22px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .steps li { transition: none; } }
+
+  .lede { height: auto; background: var(--sand); padding: 24px; }
+  .lede svg { display: block; width: 100%; height: auto; max-height: 560px; }
+  .isms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ism { border-radius: var(--r); padding: 20px 28px 32px; }
+  .ism svg { display: block; width: 100%; height: auto; }
+  .ism h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.08; margin: 4px 0 10px; max-width: 13em; }
+  .ism p { font-size: 16px; line-height: 1.45; max-width: 24em; opacity: 0.85; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .tip { opacity: 0; }
+  .ism.on .draw { animation: draw 2.4s cubic-bezier(.6,.1,.2,1) forwards; }
+  .ism.on .draw:nth-of-type(n+3) { animation-delay: 0.35s; }
+  .ism.on .tip { animation: tip 0.3s ease 2.5s forwards; }
+  .lede.on .draw { animation-duration: 3.6s; } .lede.on .tip { animation-delay: 3.8s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes tip { to { opacity: 1; } }
+  @media (max-width: 900px) { .isms { grid-template-columns: minmax(0, 1fr); } .lede { padding: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .draw { stroke-dashoffset: 0; animation: none !important; } .tip { opacity: 1; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -107,8 +125,8 @@
 
 <main>
 <section class="hero"><div class="wrap">
-  <h1>Sagde banken nej?<br>Vi ser på boligen.</h1>
-  <p class="sub">Lån med din bolig som sikkerhed. Til boligejere, selvstændige og virksomheder.</p>
+  <h1>Vil banken heller ikke give dig adgang til din friværdi?</h1>
+  <p class="sub">Vi ser på boligen, ikke kun på lønsedlen. Lån med din bolig som sikkerhed.</p>
   <div class="tag">Gratis og uforpligtende. Vi ringer dig op samme hverdag.</div>
   <form class="ask" onsubmit="event.preventDefault();this.querySelector('button').textContent='Prototype: intet er sendt';">
     <input type="tel" name="telefon" inputmode="tel" autocomplete="tel" placeholder="Dit telefonnummer" aria-label="Dit telefonnummer" required>
@@ -121,36 +139,52 @@
 </div></section>
 
 <div class="wrap">
-  <figure class="lede">
-    <img src="images/aabent-vindue.jpg" width="1414" height="2121" alt="Bare fødder i et åbent vindue over en gade med en rød murstensejendom" fetchpriority="high">
-    <figcaption>Dit hjem er mere værd, end banken regner med.</figcaption>
+  <figure class="lede ism on" aria-hidden="true">
+    <svg viewBox="16 96 372 236" fill="none" stroke="#1A3828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="196" width="76" height="104" rx="38" fill="#F1D2C1" stroke="none"/>
+<circle cx="296" cy="236" r="70" fill="#D7E4D5" stroke="none"/>
+<path class="draw" pathLength="1" d="M48 262 L72 244 L96 262 M52 262 H92 M58 268 V292 M72 268 V292 M86 268 V292 M50 296 H94"/>
+<path class="draw" pathLength="1" d="M96 296 C140 296 150 250 128 214 C104 174 120 110 176 108 C232 106 250 164 214 186 C182 206 150 170 176 146 C204 120 246 150 236 206 C228 252 168 268 176 300 C182 322 222 316 250 300 L250 232 L296 188 L342 232 L342 300 L308 300 L308 262 L284 262 L284 292"/>
+<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(284 297) rotate(90)"/></svg>
   </figure>
 </div>
 
 <section class="bento-sec" id="laan"><div class="wrap">
   <h2 class="sec-h">Vi er ikke din bank</h2>
-  <div class="bento">
-    <article class="tile t-photo">
-      <img src="images/traehuse.jpg" width="1024" height="768" alt="Rækkehuse med træfacader" loading="lazy">
-      <div><h3>Boligkøb, også når banken siger nej</h3><p>Privat bolig, fritidshus og investeringsejendom i hele Danmark.</p></div>
-    </article>
-    <article class="tile t-mint">
-      <div class="big">80&nbsp;%</div>
-      <p>af boligens værdi kan vi som udgangspunkt låne ud. Vi vurderer hele din økonomi, ikke kun lønsedler og standard-kreditscore.</p>
-    </article>
-    <article class="tile t-ink">
-      <div class="big">24 timer</div>
-      <p>Indikativt svar inden 24 timer. Tilbagekald samme hverdag.</p>
-    </article>
-    <article class="tile t-quote">
-      <h3>Én fast rådgiver fra start til slut</h3>
-      <p>Vi forklarer alle vilkår i klart sprog. Ingen overraskelser, ingen skjulte gebyrer.</p>
-    </article>
-    <article class="tile t-ochre">
-      <div class="big">1–2 uger</div>
-      <p>fra godkendelse til udbetaling, typisk.</p>
-    </article>
-  </div>
+  <div class="isms">
+      <article class="ism " style="background:#F4EFE3"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="196" width="76" height="104" rx="38" fill="#F1D2C1" stroke="none"/>
+<circle cx="296" cy="236" r="70" fill="#D7E4D5" stroke="none"/>
+<path class="draw" pathLength="1" d="M48 262 L72 244 L96 262 M52 262 H92 M58 268 V292 M72 268 V292 M86 268 V292 M50 296 H94"/>
+<path class="draw" pathLength="1" d="M96 296 C140 296 150 250 128 214 C104 174 120 110 176 108 C232 106 250 164 214 186 C182 206 150 170 176 146 C204 120 246 150 236 206 C228 252 168 268 176 300 C182 322 222 316 250 300 L250 232 L296 188 L342 232 L342 300 L308 300 L308 262 L284 262 L284 292"/>
+<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(284 297) rotate(90)"/></svg><h3>Vejen hjem går ikke altid gennem banken.</h3><p>Vi ser på din bolig og din samlede situation, også når banken har sagt nej.</p></article>
+      <article class="ism " style="background:#D7E4D5"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" pathLength="1" d="M132 300 V196 H268 V300 Z" fill="#F4EFE3" stroke="none"/>
+<path class="draw" pathLength="1" d="M132 300 V236 C160 226 178 248 200 238 C224 228 244 246 268 236 V300 Z" fill="#F3E1AC" stroke="none"/>
+<path class="draw" pathLength="1" d="M96 300 H132 V196 L112 196 L200 112 L236 146 V120 H258 V167 L288 196 L268 196 V300 H222 V252 H180 V300 H150"/>
+<path class="draw" pathLength="1" d="M200 238 C200 200 170 190 176 160 C182 132 222 136 218 166 C214 190 190 180 196 160 C204 128 250 110 300 76"/>
+<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(304 73) rotate(-33)"/></svg><h3>Der bor mere i din bolig, end du tror.</h3><p>Friværdi er forskellen mellem boligens værdi og din restgæld. Den kan frigøres.</p></article>
+      <article class="ism " style="background:#F3E1AC"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="104" cy="262" r="56" fill="#F4EFE3" stroke="none"/>
+<rect x="232" y="176" width="124" height="134" rx="14" fill="#F1D2C1" stroke="none"/>
+<path class="draw" pathLength="1" d="M40 300 H74 V250 L104 222 L134 250 V300 H112 V272 H96 V300"/>
+<path class="draw" pathLength="1" d="M104 222 C104 120 150 70 206 70 C262 70 294 118 294 160"/>
+<path class="draw" pathLength="1" d="M294 160 L248 204 V300 H282 V258 H306 V300 H340 V204 L294 160"/>
+<path class="draw" pathLength="1" d="M340 300 H368"/>
+<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(372 300) rotate(0)"/>
+<path class="draw" pathLength="1" d="M262 226 H280 M308 226 H326"/></svg><h3>Køb den nye, før den gamle er solgt.</h3><p>Mellemfinansiering løser gabet mellem to boliger.</p></article>
+      <article class="ism " style="background:#F1D2C1"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="126" cy="176" r="74" fill="#F4EFE3" stroke="none"/>
+<path class="draw" pathLength="1" d="M92 226 V160 L126 128 L160 160 V190 H284 V214 H264 V200 H244 V222 H224 V200 H160 V226 Z"/>
+<circle cx="126" cy="182" r="12" fill="#D9764A" stroke="none"/>
+<path class="draw" pathLength="1" d="M284 190 C330 190 340 240 304 252 C272 262 262 228 286 224 C318 220 336 262 318 300"/>
+<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(316 305) rotate(112)"/></svg><h3>Et nej i banken er ikke et nej til boligen.</h3><p>Boligkøb, fritidshus og investeringsejendom i hele Danmark.</p></article>
+      <article class="ism " style="background:#F4EFE3"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="226" y="108" width="96" height="196" rx="16" fill="#D7E4D5" stroke="none"/>
+<path class="draw" pathLength="1" d="M60 300 H92 V204 L72 204 L152 130 L232 204 L212 204 V300 H170 V254 H134 V300 H108"/>
+<path class="draw" pathLength="1" d="M118 216 H146 V238 H118 Z"/>
+<path class="draw" pathLength="1" d="M232 204 C256 204 250 300 250 300 M250 300 V124 M298 300 V124 M250 268 H298 M250 232 H298 M250 196 H298 M250 160 H298"/>
+<path class="draw" pathLength="1" d="M298 124 C298 92 262 84 250 104 C240 122 262 134 274 120 C290 100 262 62 220 70 C196 76 172 100 152 130"/></svg><h3>Nyt tag starter med en streg.</h3><p>Frigør friværdien til de forbedringer, boligen har ventet på.</p></article>
+      <article class="ism " style="background:#D7E4D5"><svg viewBox="0 0 400 360" fill="none" stroke="#1A3828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="292" cy="238" r="66" fill="#F4EFE3" stroke="none"/>
+<rect x="52" y="92" width="72" height="112" rx="36" fill="#F1D2C1" stroke="none"/>
+<path class="draw" pathLength="1" d="M70 112 C60 112 60 132 72 150 C84 170 98 184 112 184 C118 184 120 172 112 168 L104 164 C98 162 96 170 92 166 C86 160 80 152 78 144 C76 138 84 138 82 132 L80 120 C78 112 74 112 70 112"/>
+<path class="draw" pathLength="1" d="M112 184 C128 214 96 222 104 242 C112 262 142 244 138 228 C134 212 114 226 126 250 C138 274 176 262 172 244 C168 228 150 240 162 264 C174 288 214 300 246 300 L246 232 L292 190 L338 232 V300 H306 V262 H280 V292"/>
+<path class="tip" d="M0 0 L-11 -5 L-11 5 Z" fill="#1A3828" stroke="#1A3828" stroke-width="1.5" transform="translate(280 297) rotate(90)"/></svg><h3>Vi ringer, før dagen er omme.</h3><p>Tilbagekald samme hverdag og et indikativt svar inden 24 timer.</p></article>
+    </div>
 </div></section>
 
 <section class="path-sec" id="forloeb"><div class="wrap path-grid">
@@ -181,7 +215,7 @@
     <div class="row"><a class="btn btn--mint" href="https://ansog.faktorkredit.dk/estimator">Start ansøgning</a><a class="btn btn--light" href="tel:+4542901525">Ring 42 90 15 25</a></div>
     <small>Lån altid med omtanke. Boliglån indebærer risiko for tab af bolig ved manglende betaling.</small>
   </section>
-  <p class="note">Prototype af retningen. Resten af forsiden (lånetyper, kreditoplysninger, FAQ og sidefod) er ikke bygget ind endnu.</p>
+  <p class="note">Prototype af retningen. Resten af forsiden (kreditoplysninger, FAQ og sidefod) er ikke bygget ind endnu.</p>
 </div>
 </main>
 
@@ -197,6 +231,13 @@
   function onScroll(){ var r=svg.getBoundingClientRect(), vh=innerHeight; set((vh*0.92-r.top)/(r.height+vh*0.35)); }
   window.__route=set;
   if(reduced){ set(1); glow.style.opacity=0; } else { addEventListener('scroll',function(){ requestAnimationFrame(onScroll); },{passive:true}); onScroll(); }
+})();
+</script>
+<script>
+(function(){ var els=[].slice.call(document.querySelectorAll('.isms .ism'));
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on')}); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } }); },{threshold:0.35});
+  els.forEach(function(e){ io.observe(e); }); window.__allOn=function(){ els.forEach(function(e){e.classList.add('on')}); };
 })();
 </script>
 </body>
