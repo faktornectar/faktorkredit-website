@@ -557,14 +557,56 @@
         <span class="ft-badge-txt"><strong>Faktor har tilladelse fra Finanstilsynet.</strong><small>FTID 34317</small></span>
       </div>
     </div>
-    <div class="form-card fu" id="hero-form-area">
-      <h3>Klar til at høre dine muligheder?</h3>
-      <p>Gratis og uforpligtende. Vi ringer dig op samme hverdag.</p>
+    <div class="calc-card fu" id="hero-form-area">
+      <div class="calc-head">
+        <h3>Se, hvad du kan låne</h3>
+        <p>Træk i tallene. Huset viser, hvor meget af boligen der er belånt.</p>
+      </div>
+      <div class="calc-types" role="group" aria-label="Boligtype">
+        <button type="button" class="calc-type is-on" data-type="hus">Hus</button>
+        <button type="button" class="calc-type" data-type="raekke">Rækkehus</button>
+        <button type="button" class="calc-type" data-type="lejl">Lejlighed</button>
+        <button type="button" class="calc-type" data-type="sommer">Sommerhus</button>
+      </div>
+      <div class="calc-body">
+        <div class="calc-house">
+          <svg id="calcSvg" viewBox="0 0 240 280" role="img" aria-labelledby="calcSvgT">
+            <title id="calcSvgT">Boligens belåning vist som et hus</title>
+            <defs><clipPath id="calcClip"><path id="calcShape" d=""/></clipPath></defs>
+            <g class="calc-smoke" id="calcSmoke"><circle cx="168" cy="58" r="6"/><circle cx="168" cy="58" r="5"/><circle cx="168" cy="58" r="4"/></g>
+            <g id="calcFade">
+              <path id="calcChim" class="calc-ink" d=""/>
+              <g clip-path="url(#calcClip)">
+                <rect id="bandFri" class="band band-fri" x="0" width="240" y="0" height="280"/>
+                <rect id="bandFak" class="band band-fak" x="0" width="240" y="258" height="0"/>
+                <rect id="bandGld" class="band band-gld" x="0" width="240" y="258" height="0"/>
+              </g>
+              <path id="calcOutline" class="calc-outline" d=""/>
+              <g id="calcWin" class="calc-win"></g>
+              <g id="calcLine80"><path class="calc-80" d="M8 0H232"/><text class="calc-80t" x="232" y="-5" text-anchor="end">80 %</text></g>
+            </g>
+            <path class="calc-ink" d="M6 257q57-4 114-2t114-3v9q-57 3-114 1t-114 3z"/>
+          </svg>
+        </div>
+        <div class="calc-ctrl">
+          <label class="calc-row"><span class="calc-lab">Boligens værdi <output id="oV"></output></span><input type="range" id="rV" min="500000" max="10000000" step="50000" value="3000000"></label>
+          <label class="calc-row"><span class="calc-lab"><i class="dot dot-gld"></i>Nuværende gæld i boligen <output id="oG"></output></span><input type="range" id="rG" min="0" max="10000000" step="25000" value="1500000"></label>
+          <label class="calc-row"><span class="calc-lab"><i class="dot dot-fak"></i>Du vil have udbetalt <output id="oP"></output></span><input type="range" id="rP" min="100000" max="5000000" step="25000" value="500000"></label>
+          <label class="calc-row"><span class="calc-lab">Løbetid <output id="oN"></output></span><input type="range" id="rN" min="10" max="25" step="1" value="20"></label>
+        </div>
+      </div>
+      <div class="calc-res">
+        <div class="calc-big"><span>Månedlig ydelse</span><strong id="resY">–</strong></div>
+        <div class="calc-kv"><span>ÅOP</span><strong id="resA">–</strong></div>
+        <div class="calc-kv"><span>Belåningsgrad</span><strong id="resL">–</strong></div>
+        <div class="calc-kv"><span><i class="dot dot-fri"></i>Friværdi tilbage</span><strong id="resF">–</strong></div>
+      </div>
+      <p class="calc-msg" id="calcMsg" aria-live="polite"></p>
       <a href="https://ansog.faktorkredit.dk/estimator" class="btn-submit" target="_blank" rel="noopener" onclick="fbq('track','InitiateCheckout');trackConversion(GOOGLE_ADS_LABELS.startAnsogning)" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:16px;">
         Start ansøgning
         <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
       </a>
-      <p class="form-note" style="margin-top:12px;">Dine oplysninger behandles fortroligt og deles ikke med tredjepart.</p>
+      <p class="calc-note" id="calcNote"></p>
     </div>
   </div>
 </section>
@@ -983,6 +1025,56 @@
       .mob-menu .btn-cta { border-radius: 999px; color: #fff; border-bottom: none; }
       .mob-menu a:nth-last-of-type(2) { border-bottom: none; }
     }
+  
+    /* hus-beregner */
+    .hero-wrap { grid-template-columns: minmax(0, 1fr) 600px; gap: 48px; }
+    .calc-card { background: #fff; border-radius: 28px; padding: 30px 32px 26px; box-shadow: 0 20px 48px rgba(26,56,40,0.10); color: var(--ink); }
+    .calc-head h3 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 4px; }
+    .calc-head p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+    .calc-types { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .calc-type { font: inherit; font-size: 0.86rem; font-weight: 500; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(26,56,40,0.2); background: #fff; color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .calc-type:hover { background: rgba(26,56,40,0.06); }
+    .calc-type.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .calc-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 26px; align-items: center; }
+    .calc-house { background: var(--sand); border-radius: 20px; padding: 10px 8px 4px; }
+    .calc-house svg { display: block; width: 100%; height: auto; overflow: visible; }
+    #calcFade { transition: opacity 0.18s ease; }
+    .calc-ink { fill: var(--ink); }
+    .calc-outline { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+    .band { transition: y 0.5s cubic-bezier(.3,.9,.3,1), height 0.5s cubic-bezier(.3,.9,.3,1); }
+    .band-fri { fill: var(--sage); } .band-fak { fill: var(--brick); } .band-gld { fill: var(--ink); }
+    .calc-win path, .calc-win rect, .calc-win circle { fill: #fff; opacity: 0.92; }
+    .calc-80 { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.55; }
+    .calc-80t { font-size: 11px; font-weight: 600; fill: var(--ink); opacity: 0.7; }
+    #calcLine80 { transition: transform 0.3s ease; }
+    .calc-smoke circle { fill: var(--ink); opacity: 0; animation: calcSmoke 4.5s ease-out infinite; }
+    .calc-smoke circle:nth-child(2) { animation-delay: 1.5s; } .calc-smoke circle:nth-child(3) { animation-delay: 3s; }
+    .calc-smoke.is-off { display: none; }
+    @keyframes calcSmoke { 0% { opacity: 0; transform: translate(0,0) scale(0.6); } 15% { opacity: 0.28; } 100% { opacity: 0; transform: translate(14px,-46px) scale(1.7); } }
+    .calc-row { display: block; margin-bottom: 13px; }
+    .calc-lab { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .calc-lab output { margin-left: auto; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; flex-shrink: 0; }
+    .dot-gld { background: var(--ink); } .dot-fak { background: var(--brick); } .dot-fri { background: var(--sage); border: 1px solid rgba(26,56,40,0.25); }
+    .calc-row input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; cursor: pointer; margin: 0; --p: 50%; }
+    .calc-row input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--ink) var(--p), rgba(26,56,40,0.14) var(--p)); }
+    .calc-row input[type=range]::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(26,56,40,0.14); }
+    .calc-row input[type=range]::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--ink); }
+    .calc-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); margin-top: -8px; box-shadow: 0 2px 6px rgba(26,56,40,0.18); }
+    .calc-row input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); box-shadow: 0 2px 6px rgba(26,56,40,0.18); }
+    .calc-row input[type=range]:focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; border-radius: 999px; }
+    .calc-res { display: grid; grid-template-columns: 1.5fr 0.8fr 1fr 1.2fr; gap: 14px; margin-top: 12px; padding-top: 18px; border-top: 1px solid rgba(26,56,40,0.12); }
+    .calc-res span { display: flex; align-items: center; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px; white-space: nowrap; }
+    .calc-res strong { font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-big strong { font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.1; }
+    .calc-msg { min-height: 1.4em; margin: 12px 0 14px; font-size: 0.86rem; font-weight: 500; color: var(--text-secondary); }
+    .calc-msg.is-warn { color: #9A4A22; } .calc-msg.is-stop { color: #9A2B22; }
+    .calc-card.is-stop .calc-res strong { opacity: 0.35; }
+    .calc-card .btn-submit { border-radius: 999px; }
+    .calc-note { margin-top: 12px; font-size: 0.72rem; line-height: 1.5; color: var(--text-muted); }
+    @media (max-width: 1100px) { .hero-wrap { grid-template-columns: minmax(0, 1fr) 520px; gap: 36px; } .calc-body { grid-template-columns: 170px minmax(0, 1fr); gap: 20px; } .calc-res { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 960px) { .hero-wrap { grid-template-columns: 1fr; } .calc-card { padding: 24px 20px 22px; } .calc-body { grid-template-columns: 1fr; gap: 16px; } .calc-house { max-width: 240px; margin: 0 auto; width: 100%; } .calc-res { grid-template-columns: 1fr 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .band, #calcFade, #calcLine80 { transition: none; } .calc-smoke { display: none; } }
   </style>
 
 <!-- DISCLOSURE -->
@@ -1256,6 +1348,63 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fu').forEach(el => io.observe(el));
+</script>
+
+<script>
+(function(){
+  var RATE=0.09, KURS=0.95, GEBYR=10000, TL_VAR=0.0125, TL_FAST=1850, BASE=258;
+  var T={
+    hus:{top:56,shape:'M34 258V132l-12 6L120 56l98 82-12-6V258z',chim:'M158 100V64q10-3 20 0v52z',smoke:true,
+      win:'<path d="M104 258v-46q16-4 32 0v46z"/><path d="M52 166q14-3 28 0v30q-14 3-28 0zM160 166q14-3 28 0v30q-14 3-28 0z"/><circle cx="120" cy="108" r="12"/>'},
+    raekke:{top:58,shape:'M66 258V114l-9 5L120 58l63 61-9-5V258z',chim:'M8 258V150l-6 3 34-30 30 28V258zM174 258V151l30-28 34 30-6-3V258z',smoke:false,
+      win:'<path d="M107 258v-40q13-3 26 0v40z"/><path d="M84 134q11-3 22 0v24q-11 3-22 0zM134 134q11-3 22 0v24q-11 3-22 0zM84 178q11-3 22 0v24q-11 3-22 0zM134 178q11-3 22 0v24q-11 3-22 0z"/><circle cx="120" cy="98" r="9"/>'},
+    lejl:{top:44,shape:'M58 258V50q62-7 124 0V258z',chim:'M92 48V34q9-2 18 0v14z',smoke:false,
+      win:'<path d="M108 258v-34q12-3 24 0v34z"/>'+[70,110,150].map(function(y){return [74,108,142].map(function(x){return '<path d="M'+x+' '+y+'q12-3 24 0v22q-12 3-24 0z"/>'}).join('')}).join('')+'<path d="M74 190q12-3 24 0v22q-12 3-24 0zM142 190q12-3 24 0v22q-12 3-24 0z"/>'},
+    sommer:{top:94,shape:'M26 258V180l-12 5L120 94l106 91-12-5V258z',chim:'M70 150v-34q9-3 18 0v20z',smoke:true,
+      win:'<path d="M106 258v-44q14-4 28 0v44z"/><path d="M44 202q16-3 32 0v26q-16 3-32 0zM164 202q16-3 32 0v26q-16 3-32 0z"/><path d="M104 150q16-22 32 0z"/>'}
+  };
+  var $=function(i){return document.getElementById(i)};
+  if(!$('calcSvg')) return;
+  var rV=$('rV'),rG=$('rG'),rP=$('rP'),rN=$('rN'),type='hus',shown={};
+  var kr=function(n){return Math.round(n).toLocaleString('da-DK')+' kr.'};
+  var mio=function(n){return n>=1e6?(n/1e6).toLocaleString('da-DK',{maximumFractionDigits:2})+' mio. kr.':kr(n)};
+  function fillTrack(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+  function tween(el,key,to,fmt){
+    var from=shown[key]; if(from===undefined||matchMedia('(prefers-reduced-motion: reduce)').matches){shown[key]=to;el.textContent=fmt(to);return}
+    var t0=performance.now(); shown[key]=to;
+    (function step(t){var k=Math.min(1,(t-t0)/280),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1&&shown[key]===to)requestAnimationFrame(step)})(t0);
+  }
+  function irr(P,y,n){var lo=1e-6,hi=0.05;for(var i=0;i<60;i++){var m=(lo+hi)/2,pv=y*(1-Math.pow(1+m,-n))/m;if(pv>P)lo=m;else hi=m}return (lo+hi)/2}
+  function setType(t,instant){
+    type=t; var d=T[t],f=$('calcFade');
+    var apply=function(){ $('calcShape').setAttribute('d',d.shape); $('calcOutline').setAttribute('d',d.shape); $('calcChim').setAttribute('d',d.chim); $('calcWin').innerHTML=d.win;
+      var sm=$('calcSmoke'); sm.classList.toggle('is-off',!d.smoke); if(t==='sommer') sm.setAttribute('transform','translate(-89 54)'); else sm.removeAttribute('transform');
+      f.style.opacity=1; calc(); };
+    document.querySelectorAll('.calc-type').forEach(function(b){b.classList.toggle('is-on',b.dataset.type===t);b.setAttribute('aria-pressed',b.dataset.type===t)});
+    if(instant) apply(); else { f.style.opacity=0; setTimeout(apply,180); }
+  }
+  function calc(){
+    var V=+rV.value; rG.max=V; if(+rG.value>V) rG.value=V; var G=+rG.value, P=+rP.value, yrs=+rN.value, n=yrs*12;
+    [rV,rG,rP,rN].forEach(fillTrack);
+    var H=Math.ceil((P+TL_FAST+GEBYR)/(KURS-TL_VAR)/1000)*1000, i=RATE/12, y=H*i/(1-Math.pow(1+i,-n)), aop=(Math.pow(1+irr(P,y,n),12)-1)*100;
+    var ltv=(G+H)/V, fri=Math.max(0,V-G-H);
+    $('oV').textContent=mio(V); $('oG').textContent=mio(G); $('oP').textContent=mio(P); $('oN').textContent=yrs+' år';
+    var top=T[type].top, span=BASE-top, hG=Math.min(1,G/V)*span, hF=Math.min(Math.max(0,1-G/V),H/V)*span;
+    $('bandGld').setAttribute('y',BASE-hG); $('bandGld').setAttribute('height',hG);
+    $('bandFak').setAttribute('y',BASE-hG-hF); $('bandFak').setAttribute('height',hF);
+    $('calcLine80').setAttribute('transform','translate(0 '+(BASE-0.8*span)+')');
+    tween($('resY'),'y',y,kr); tween($('resA'),'a',aop,function(v){return v.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'});
+    tween($('resL'),'l',ltv*100,function(v){return Math.round(v)+' %'}); tween($('resF'),'f',fri,mio);
+    var msg=$('calcMsg'),card=$('hero-form-area'); msg.className='calc-msg'; card.classList.remove('is-stop');
+    if(ltv>0.95){msg.textContent='Over 95 % af boligens værdi kan vi ikke finansiere. Prøv et lavere beløb.';msg.classList.add('is-stop');card.classList.add('is-stop')}
+    else if(ltv>0.80){msg.textContent='Over 80 % kræver en konkret vurdering af din sag.';msg.classList.add('is-warn')}
+    else msg.textContent='Inden for vores normale ramme på 80 % af boligens værdi.';
+    $('calcNote').textContent='Vejledende beregning, ikke et lånetilbud. Forudsætter annuitetslån med fast rente 9,00 % p.a., udbetalingskurs 95, stiftelsesgebyr 10.000 kr. og tinglysningsafgift (1,25 % + 1.850 kr.). Hovedstol '+kr(H)+', samlet tilbagebetaling '+kr(y*n)+' over '+yrs+' år.';
+  }
+  [rV,rG,rP,rN].forEach(function(r){r.addEventListener('input',calc)});
+  document.querySelectorAll('.calc-type').forEach(function(b){b.addEventListener('click',function(){setType(b.dataset.type)})});
+  setType('hus',true);
+})();
 </script>
 </body>
 </html>
