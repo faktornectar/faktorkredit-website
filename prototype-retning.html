@@ -7,11 +7,11 @@
 <title>Faktor – prototype</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
 <style>
   @font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
   :root { --ink: #12261C; --green: #1A3828; --mint: #C9EED6; --mint-2: #E6F7EC; --sand: #F6F2E9; --ochre: #F6E3A6; --brick: #E0693A; --white: #FFFFFF; --muted: #5E6E65; --line: #DDE3DD; --r: 28px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body { font-family: "Schibsted Grotesk", system-ui, sans-serif; background: var(--white); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: clip; font-size: 17px; line-height: 1.5; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
   a { color: inherit; }
@@ -95,7 +95,7 @@
     .bento-sec { margin-top: 56px; padding: 56px 0; } .path-sec { padding: 64px 0; }
     .path-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } .cta { padding: 48px 22px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .steps li { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn, .steps li { transition: none; } }
 
   .lede { height: auto; background: var(--sand); padding: 24px; }
   .lede svg { display: block; width: 100%; height: auto; max-height: 560px; }
@@ -324,6 +324,10 @@
   if(lvl){ fv.addEventListener('pointermove',function(e){ var r=fv.querySelector('svg').getBoundingClientRect(); var t=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)); lvl.style.transform='translateY('+(-16+t*30)+'px)'; });
     fv.addEventListener('pointerleave',function(){ lvl.style.transform=''; }); }
 })();
+</script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+if (window.Lenis) { window.lenis = new Lenis({ autoRaf: true, anchors: { offset: -84 }, lerp: 0.1 }); }
 </script>
 </body>
 </html>
