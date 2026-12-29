@@ -178,6 +178,19 @@
   @keyframes draabe2 { 0% { transform: translateY(-10px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(22px); opacity: 0; } }
   .ism-wide svg { max-height: 300px; }
   @media (prefers-reduced-motion: reduce) { .stamp { opacity: 1; animation: none !important; } }
+
+  /* effekter i stil med React Bits, skrevet i ren JavaScript */
+  .bt-w { display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(-0.35em); animation: bt 0.7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 85ms + 120ms); will-change: transform, filter, opacity; }
+  @keyframes bt { 55% { opacity: 0.6; filter: blur(4px); transform: translateY(0.06em); } 100% { opacity: 1; filter: blur(0); transform: none; } }
+  .isms .ism, .lede.ism { position: relative; overflow: hidden; isolation: isolate; }
+  .isms .ism::before, .lede.ism::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot, rgba(114,193,151,0.30)), transparent 62%); }
+  .isms .ism:hover::before, .lede.ism:hover::before { opacity: 1; }
+  .th-dark, .th-mid { --spot: rgba(114,193,151,0.26); } .th-mint { --spot: rgba(255,255,255,0.38); } .th-light { --spot: rgba(255,255,255,0.85); } .th-white { --spot: rgba(114,193,151,0.24); }
+  .magnet { transform: translate(var(--tx, 0px), var(--ty, 0px)); transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+  .magnet.is-near { transition: transform 0.12s ease-out; }
+  .btn.magnet:hover { transform: translate(var(--tx, 0px), var(--ty, 0px)); }
+  .spark { position: fixed; z-index: 99; left: 0; top: 0; width: 12px; height: 2.5px; border-radius: 2px; background: var(--mint); pointer-events: none; transform-origin: 0 50%; }
+  @media (prefers-reduced-motion: reduce) { .bt-w { animation: none; opacity: 1; filter: none; transform: none; } .magnet { transform: none !important; } }
 </style>
 </head>
 <body>
@@ -328,6 +341,26 @@
 <script src="vendor/lenis.min.js"></script>
 <script>
 if (window.Lenis) { window.lenis = new Lenis({ autoRaf: true, anchors: { offset: -84 }, lerp: 0.1 }); }
+</script>
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* BlurText: overskriften toner ind ord for ord */
+  var h=document.querySelector('.hero h1');
+  if(h){ var txt=h.textContent.trim(); h.setAttribute('aria-label',txt); h.textContent='';
+    txt.split(/\s+/).forEach(function(w,i,a){ var sp=document.createElement('span'); sp.className='bt-w'; sp.style.setProperty('--i',i); sp.setAttribute('aria-hidden','true'); sp.textContent=w; h.appendChild(sp); if(i<a.length-1) h.appendChild(document.createTextNode(' ')); }); }
+  /* SpotlightCard: lyskegle følger markøren på kortene */
+  [].forEach.call(document.querySelectorAll('.isms .ism, .lede.ism'),function(c){ c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); }); });
+  /* Magnet: knapperne trækkes mod markøren */
+  if(fine&&!reduced){ var mags=[].slice.call(document.querySelectorAll('.ask .btn, .cta .btn, nav .btn, .ism-wide .btn')); mags.forEach(function(b){ b.classList.add('magnet'); });
+    addEventListener('pointermove',function(e){ mags.forEach(function(b){ var r=b.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=e.clientX-cx, dy=e.clientY-cy, pad=56;
+      var near=Math.abs(dx)<r.width/2+pad&&Math.abs(dy)<r.height/2+pad; b.classList.toggle('is-near',near);
+      b.style.setProperty('--tx',(near?dx/4:0).toFixed(1)+'px'); b.style.setProperty('--ty',(near?dy/3:0).toFixed(1)+'px'); }); },{passive:true}); }
+  /* ClickSpark: små gnister ved klik */
+  if(!reduced&&Element.prototype.animate){ addEventListener('pointerdown',function(e){ if(e.button) return; for(var i=0;i<8;i++){ (function(a){ var s=document.createElement('i'); s.className='spark'; document.body.appendChild(s);
+      var x=e.clientX, y=e.clientY, base='translate('+x+'px,'+y+'px) rotate('+a+'rad) ';
+      s.animate([{transform:base+'translateX(6px) scaleX(1)',opacity:1},{transform:base+'translateX(26px) scaleX(0.2)',opacity:0}],{duration:420,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=function(){ s.remove(); }; })(i*Math.PI/4); } },{passive:true}); }
+})();
 </script>
 </body>
 </html>
