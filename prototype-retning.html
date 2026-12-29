@@ -169,8 +169,9 @@
   .ism.on .draw { animation-delay: 0.3s; }
   .ism-4 svg > :not(:first-child) { transform-origin: 70px 76px; }
   .ism-6.done:hover svg > path.draw:first-of-type, .ism-6.done:focus-visible svg > path.draw:first-of-type { animation: none; }
-  .roer { transform-origin: 46px 60px; }
-  .ism-6.done:hover .roer, .ism-6.done:focus-visible .roer { animation: ring 0.45s ease-in-out 4; }
+  .roer { transform-origin: 120px 30px; }
+  .ism-6.done:hover .roer, .ism-6.done:focus-visible .roer { animation: ring2 0.4s ease-in-out 4; }
+  @keyframes ring2 { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-5px) rotate(-7deg); } 75% { transform: translateY(-5px) rotate(7deg); } }
   .flamme { transform-origin: 120px 82px; }
   .hjerte { transform-origin: 120px 24px; }
   .ism-2.done:hover .moent { transform: translate(34px, 20px); opacity: 0; }
@@ -192,10 +193,12 @@
   .spark { position: fixed; z-index: 99; left: 0; top: 0; width: 12px; height: 2.5px; border-radius: 2px; background: var(--mint); pointer-events: none; transform-origin: 0 50%; }
   @media (prefers-reduced-motion: reduce) { .bt-w { animation: none; opacity: 1; filter: none; transform: none; } .magnet { transform: none !important; } }
 
-  /* three.js: bølgefelt bag toppen */
-  .hero { position: relative; isolation: isolate; }
-  .hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 52%, #000 76%, #000 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, transparent 52%, #000 76%, #000 90%, transparent 100%); }
+  /* three.js: græs i bunden af toppen */
+  .hero { position: relative; isolation: isolate; padding-bottom: 168px; }
+  .hero-gl { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; }
   .hero-gl.on { opacity: 1; }
+  .hero + .wrap .lede { border-radius: 0 0 var(--r) var(--r); }
+  @media (max-width: 900px) { .hero { padding-bottom: 120px; } .hero-gl { height: 104px; } }
 </style>
 </head>
 <body>
@@ -251,10 +254,10 @@
 <g class="noegle"><path class="ink stamp" d="M40 104V66l30-26 30 25v15h104q5 6 0 13h-12v14q-7 3-13 0V93h-11v20q-7 3-13 0V93h-55v11z"/><circle class="cut" cx="70" cy="76" r="10"/></g></svg><h3>Banken tabte nøglen. Vi samlede den op.</h3><p>Boligkøb, fritidshus og investeringsejendom i hele Danmark, også når banken siger nej.</p></article>
       <article class="ism ism-5 th-white" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M46 18l-6 16M78 8l-6 16M176 12l-6 16M208 24l-6 16M22 44l-6 16"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
 <g transform="translate(0 0) scale(1)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0z"/><path class="cut" d="M142 121l3-17h20l3 17z"/><circle class="cut draabe" cx="155" cy="66" r="3.6"/><circle class="cut draabe d2" cx="155" cy="78" r="3.6"/><circle class="cut draabe d3" cx="155" cy="90" r="3.6"/><path class="acc" d="M146 52l9-10 9 10z"/></g></svg><h3>Regner det ind, mens banken regner på det?</h3><p>Frigør friværdien til de forbedringer, boligen har ventet på.</p></article>
-      <article class="ism ism-6 th-light" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="acc" d="M22 20q26-8 44 6t10 44-34 26-34-30 14-46z"/><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
-<path class="ink stamp roer" d="M34 34c-8 2-8 14-3 26 6 14 16 26 28 30 8 2 12-6 6-11l-8-5c-4-2-6 3-10 0-5-4-9-11-11-18-1-5 5-5 4-10l-1-7c-1-4-2-6-5-5z"/>
-<g transform="translate(124 48) scale(0.6)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g>
-<path class="draw" pathLength="1" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M66 92c16 14-10 22 2 32s22-12 8-14-4 26 16 16 20-16 44-8"/></svg><h3>Vi ringer samme hverdag. Ja, rigtigt.</h3><p>Tilbagekald samme hverdag og et indikativt svar inden 24 timer.</p></article>
+      <article class="ism ism-6 th-light" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
+<g transform="translate(18 20) scale(.85)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="acc" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g>
+<g class="roer"><path d="M78 40Q120 6 162 40" fill="none" stroke="var(--hi2)" stroke-width="13" stroke-linecap="round"/><ellipse class="acc2" cx="75" cy="43" rx="13" ry="9.5" transform="rotate(-38 75 43)"/><ellipse class="acc2" cx="165" cy="43" rx="13" ry="9.5" transform="rotate(38 165 43)"/></g>
+<path class="draw" pathLength="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M50 20l-11-7M44 36l-13-2M50 52l-11 5"/><path class="draw" pathLength="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M190 20l11-7M196 36l13-2M190 52l11 5"/></svg><h3>Vi ringer samme hverdag. Ja, rigtigt.</h3><p>Tilbagekald samme hverdag og et indikativt svar inden 24 timer.</p></article>
       <article class="ism ism-7 ism-wide th-dark" tabindex="0"><svg viewBox="0 0 240 132" aria-hidden="true"><g class="flamme"><path class="acc" d="M120 4c14 20 34 26 32 52-1 16-12 26-32 26S90 72 88 56c-2-18 14-20 16-36 6 6 8 12 10 16 4-10 8-20 6-32z"/><path class="acc2" d="M120 38c8 10 16 16 15 28-1 9-7 14-15 14s-14-5-15-13c-1-9 7-11 9-19 3 4 4 6 5 8 2-6 3-12 1-18z"/></g><path class="ink" d="M18 119q51-4 102-1t102-2v9q-51 3-102 1t-102 2z"/>
 <g transform="translate(0 6) scale(0.96)"><path class="ink stamp" d="M56 78L119 25l64 52-8 3v42H68V80z"/><path class="cut" d="M107 121V93q13-3 26 0v28z"/><path class="cut" d="M80 84q8-2 16 0v15q-8 2-16 0zM144 84q8-2 16 0v15q-8 2-16 0z"/></g></svg><div><h3>Brænder det på?</h3><p>Er du på vej mod tvangsauktion, så giv os et kald. Vi ser, om vi kan hjælpe dig.</p><a class="btn btn--mint" href="tel:+4542901525">Ring 42 90 15 25</a></div></article>
     </div>
@@ -370,32 +373,42 @@ if (window.Lenis) { window.lenis = new Lenis({ autoRaf: true, anchors: { offset:
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
 const hero=document.querySelector('.hero');
+THREE.ColorManagement.enabled=false;
 try {
-  const canvas=document.createElement('canvas'); canvas.className='hero-gl'; canvas.setAttribute('aria-hidden','true'); hero.prepend(canvas);
+  const canvas=document.createElement('canvas'); canvas.className='hero-gl'; canvas.setAttribute('aria-hidden','true'); hero.append(canvas);
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,0.1,60); cam.position.set(0,3.4,7.6); cam.lookAt(0,1.5,-1);
-  const uni={ uT:{value:0}, uM:{value:new THREE.Vector2(99,99)}, uA:{value:0}, uC:{value:new THREE.Color('#72C197')} };
-  const mat=new THREE.ShaderMaterial({ uniforms:uni, transparent:true, depthWrite:false,
-    vertexShader:`uniform float uT; uniform vec2 uM; uniform float uA; varying float vA;
-      void main(){ vec3 p=position;
-        float y=sin(p.x*0.85+uT*0.55+p.z*0.7)*0.24+sin(p.x*2.1-uT*0.4+p.z*1.9)*0.08+sin(p.z*1.25+uT*0.3)*0.13;
-        float d=distance(p.xz,uM); y+=0.42*exp(-d*d*0.5)*sin(d*3.6-uT*3.2)*uA;
-        p.y=y; vA=smoothstep(-8.0,-2.0,p.z)*(1.0-smoothstep(2.6,4.4,p.z))*(1.0-smoothstep(5.5,9.0,abs(p.x)));
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
-    fragmentShader:`uniform vec3 uC; varying float vA; void main(){ gl_FragColor=vec4(uC,vA*0.7); }` });
-  const ROWS=44, PTS=180;
-  for(let r=0;r<ROWS;r++){ const z=-8+r*(12.4/ROWS), a=new Float32Array(PTS*3); for(let i=0;i<PTS;i++){ a[i*3]=-9+18*i/(PTS-1); a[i*3+1]=0; a[i*3+2]=z; }
-    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(a,3)); const l=new THREE.Line(g,mat); l.frustumCulled=false; scene.add(l); }
+  const scene=new THREE.Scene(), cam=new THREE.OrthographicCamera(0,1,1,0,-10,10);
+  const uni={ uT:{value:0}, uM:{value:new THREE.Vector2(-9999,0)}, uA:{value:0} };
+  const mat=new THREE.ShaderMaterial({ uniforms:uni, side:THREE.DoubleSide,
+    vertexShader:`uniform float uT; uniform vec2 uM; uniform float uA;
+      attribute vec4 aBlade; attribute vec3 aCol; varying vec3 vC;
+      void main(){ float h=aBlade.y, w=aBlade.z, ph=aBlade.w, t=uv.y;
+        float wind=sin(uT*1.3+aBlade.x*0.011+ph)*0.55+sin(uT*0.6+aBlade.x*0.004+ph*2.0)*0.45;
+        float d=aBlade.x-uM.x; float push=sign(d)*exp(-d*d/26000.0)*uA*2.4;
+        float bend=(wind*0.16+push*0.34)*t*t*h;
+        vec3 p=vec3(aBlade.x+(uv.x-0.5)*w*(1.0-pow(t,1.5))+bend, t*h-abs(bend)*0.28, position.z);
+        vC=aCol; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
+    fragmentShader:`varying vec3 vC; void main(){ gl_FragColor=vec4(vC,1.0); }` });
+  const COLS=['#72C197','#4E9476','#2A5C45','#1A3828'].map(c=>new THREE.Color(c));
+  let mesh=null, W=1, H=1;
+  function build(){ if(mesh){ scene.remove(mesh); mesh.geometry.dispose(); }
+    W=hero.clientWidth; H=canvas.clientHeight; let s=11; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    const rows=4, per=Math.ceil(W/5.5), n=rows*per, blade=new Float32Array(n*4), col=new Float32Array(n*3);
+    for(let r=0,i=0;r<rows;r++) for(let k=0;k<per;k++,i++){ const x=(k+rnd())*W/per, big=rnd()<0.07?1.5:1;
+      blade.set([x,(H*(0.78-r*0.15))*(0.55+rnd()*0.45)*big,9+rnd()*9,rnd()*6.28],i*4);
+      const c=COLS[Math.min(3,Math.max(0,r+(rnd()<0.3?(rnd()<0.5?-1:1):0)))]; col.set([c.r,c.g,c.b],i*3); }
+    const g=new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1,1,1,6)); g.instanceCount=n;
+    g.setAttribute('aBlade',new THREE.InstancedBufferAttribute(blade,4)); g.setAttribute('aCol',new THREE.InstancedBufferAttribute(col,3));
+    mesh=new THREE.Mesh(g,mat); mesh.frustumCulled=false; scene.add(mesh);
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H,false); cam.right=W; cam.top=H; cam.updateProjectionMatrix(); }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; let visible=true, target=0, raf=0;
-  function size(){ const w=hero.clientWidth, h=hero.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
-  function frame(ms){ uni.uT.value=ms/1000; uni.uA.value+=(target-uni.uA.value)*0.06; renderer.render(scene,cam); raf=(visible&&!reduced)?requestAnimationFrame(frame):0; }
-  size(); addEventListener('resize',()=>{ size(); if(!raf) frame(performance.now()); });
-  hero.addEventListener('pointermove',e=>{ const r=hero.getBoundingClientRect(); uni.uM.value.set(((e.clientX-r.left)/r.width-0.5)*13,-6.5+((e.clientY-r.top)/r.height)*9.5); target=1; });
+  function frame(ms){ uni.uT.value=ms/1000; uni.uA.value+=(target-uni.uA.value)*0.08; renderer.render(scene,cam); raf=(visible&&!reduced)?requestAnimationFrame(frame):0; }
+  build(); addEventListener('resize',()=>{ build(); if(!raf) frame(performance.now()); });
+  hero.addEventListener('pointermove',e=>{ const r=canvas.getBoundingClientRect(); uni.uM.value.set(e.clientX-r.left,r.bottom-e.clientY); target=e.clientY>r.top-90?1:0; });
   hero.addEventListener('pointerleave',()=>{ target=0; });
   new IntersectionObserver(en=>{ visible=en[0].isIntersecting; if(visible&&!raf) raf=requestAnimationFrame(frame); }).observe(hero);
-  window.__gl=t=>{ cancelAnimationFrame(raf); raf=0; visible=false; uni.uT.value=t; renderer.render(scene,cam); };
   frame(reduced?4000:performance.now()); canvas.classList.add('on');
-} catch(e) { /* uden WebGL vises siden blot uden bølgefeltet */ }
+} catch(e) { /* uden WebGL vises siden blot uden græsset */ }
 </script>
 </body>
 </html>
